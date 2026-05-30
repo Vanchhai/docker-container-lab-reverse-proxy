@@ -1,8 +1,16 @@
-# Docker Lab (Nginx Reverse Proxy)
+## Port Mapping & Routing
 
-localhost:80 => apache:80
-localhost:8080 => apache2:80
-localhost\apache2 => apache2:80
+The following table outlines how local host requests are routed to the internal Apache web services.
+
+| Local Access (Host) | Destination Service | Internal Port | Routing Type | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `http://localhost:80` | **apache** | `80` | Port Forward | Primary web server entry point. |
+| `http://localhost:8080` | **apache2** | `80` | Port Forward | Secondary web server entry point. |
+| `http://localhost/apache2` | **apache2** | `80` | Reverse Proxy | Path-based routing to the secondary server. |
+
+### Configuration Note
+* **Port Routing:** Host ports `80` and `8080` are bound directly to the respective container/service ports.
+* **Path Routing:** Requests hitting `localhost/apache2` require a reverse proxy configuration (such as an Nginx `location` block or Apache `ProxyPass`) to seamlessly map the subdirectory path to the internal `apache2` service.
 
 ## Stack
 

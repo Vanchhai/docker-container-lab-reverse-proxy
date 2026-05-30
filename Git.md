@@ -12,9 +12,9 @@ git push -u origin main
 ## Daily Workflow (Pushing Updates)
 
 ```bash
-git add . "Stage changes"
+git add . #"Stage changes"
 git commit -m "Updated docker-compose and fixed php scripts"
-git push "Push to cloud"
+git push #"Push to cloud"
 git status
 ```
 
