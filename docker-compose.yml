@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+
+  nginx:
+    image: nginx:alpine
+    container_name: labII-nginx
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - apache
+      - apache2
+    networks:
+      - lab-network
+
+  apache:
+    image: php:8.2-apache
+    container_name: labII-apache
+    # This command installs the driver and THEN starts Apache
+    command: >
+      sh -c "docker-php-ext-install pdo pdo_mysql && apache2-foreground"
+    volumes:
+      - ./apache/src:/var/www/html
+    networks:
+      - lab-network
+
+  apache2:
+    image: php:8.2-apache
+    container_name: labII-apache2
+    volumes:
+      - ./apache2/src:/var/www/html
+    networks:
+      - lab-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: labII-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE:      labdb
+      MYSQL_USER:          labuser
+      MYSQL_PASSWORD:      labpass
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - mysql-data:/var/lib/mysql
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
